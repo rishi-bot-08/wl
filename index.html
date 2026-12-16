@@ -253,29 +253,8 @@ textarea{resize:vertical; min-height:82px;}
   nav.top .inner{height:auto; flex-wrap:wrap; padding:10px 16px;}
   .tabs{order:3; width:100%; padding-top:6px; border-top:1px solid var(--line);}
 }
-#routeMap {
-  width: 100%;
-  height: 430px;
-  min-height: 350px;
-  border-radius: 12px;
-  overflow: hidden;
-  z-index: 1;
-}
 
-#network input {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: 1px solid var(--line, #ccc);
-  border-radius: 8px;
-  box-sizing: border-box;
-}
-
-#network .market-card {
-  min-width: 0;
-}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -465,118 +444,40 @@ textarea{resize:vertical; min-height:82px;}
 </section>
 
 <!-- WASTE NETWORK -->
-<!-- SMART COLLECTOR ROUTE OPTIMIZATION -->
 <section id="network">
-  <div class="page-head">
-    <div class="wrap">
-      <span class="eyebrow mono">SMART ROUTE INTELLIGENCE</span>
-      <h2>Smart Collector Route Optimization</h2>
-      <p>
-        Plan efficient waste collection routes, locate pickup points,
-        and calculate road distance and estimated travel time.
-      </p>
+  <div class="page-head"><div class="wrap">
+    <span class="eyebrow mono" data-i18n="network_eyebrow">The Waste Network</span>
+    <h2 data-i18n="network_title">Not waste → landfill. Waste → highest-value destination.</h2>
+    <p data-i18n="network_desc">WasteLoop doesn't own trucks, farms, or recycling plants. It's the digital connection between waste generators and verified processing partners.</p>
+  </div></div>
+  <div class="band" style="padding-top:40px;"><div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="network_routing_eyebrow">AI routing engine</span><h2 data-i18n="network_routing_title">What it weighs before matching a partner</h2></div>
+    <div class="factor-grid">
+      <div class="factor"><span class="n">01</span> <span data-i18n="network_f1">Waste category</span></div>
+      <div class="factor"><span class="n">02</span> <span data-i18n="network_f2">Quantity</span></div>
+      <div class="factor"><span class="n">03</span> <span data-i18n="network_f3">Location</span></div>
+      <div class="factor"><span class="n">04</span> <span data-i18n="network_f4">Processor capacity</span></div>
+      <div class="factor"><span class="n">05</span> <span data-i18n="network_f5">Demand</span></div>
+      <div class="factor"><span class="n">06</span> <span data-i18n="network_f6">Transport distance</span></div>
+      <div class="factor"><span class="n">07</span> <span data-i18n="network_f7">Processing options</span></div>
     </div>
-  </div>
-
-  <div class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">COLLECTOR ROUTE PLANNER</span>
-        <h2>Plan your collection journey</h2>
-        <p>Enter the collector's starting point and the pickup locations.</p>
-      </div>
-
-      <div class="market-grid">
-        <div class="market-card">
-          <span class="ic">🚛</span>
-          <h3>Collector Starting Point</h3>
-          <input
-            type="text"
-            id="collectorStart"
-            placeholder="Example: Anna Nagar, Chennai"
-          />
-        </div>
-
-        <div class="market-card">
-          <span class="ic">📍</span>
-          <h3>Pickup Location 1</h3>
-          <input
-            type="text"
-            id="pickupLocation1"
-            placeholder="Example: T Nagar, Chennai"
-          />
-        </div>
-
-        <div class="market-card">
-          <span class="ic">📍</span>
-          <h3>Pickup Location 2</h3>
-          <input
-            type="text"
-            id="pickupLocation2"
-            placeholder="Example: Guindy, Chennai"
-          />
-        </div>
-
-        <div class="market-card">
-          <span class="ic">📍</span>
-          <h3>Pickup Location 3</h3>
-          <input
-            type="text"
-            id="pickupLocation3"
-            placeholder="Example: Adyar, Chennai"
-          />
-        </div>
-      </div>
-
-      <div style="margin-top:24px;">
-        <button class="btn btn-primary" onclick="calculateCollectorRoute()">
-          🗺️ Calculate Smart Route
-        </button>
-        <p class="hint" style="margin-top:10px;">
-          Enter all four locations to calculate a route.
-        </p>
-      </div>
+  </div></div>
+  <div class="band band-dim"><div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="network_organic_eyebrow">Organic waste network</span><h2 data-i18n="network_organic_title">Two paths for food, garden, and kitchen waste</h2></div>
+    <div class="flow"><div class="flow-box" data-i18n="network_o1a">Organic waste</div><span class="flow-arrow">→</span><div class="flow-box" data-i18n="network_o1b">Composting facility</div><span class="flow-arrow">→</span><div class="flow-box hl" data-i18n="network_o1c">Compost</div><span class="flow-arrow">→</span><div class="flow-box" data-i18n="network_o1d">Farmers</div></div>
+    <div class="flow"><div class="flow-box" data-i18n="network_o2a">Suitable organic waste</div><span class="flow-arrow">→</span><div class="flow-box" data-i18n="network_o2b">Anaerobic digestion</div><span class="flow-arrow">→</span><div class="flow-box hl" data-i18n="network_o2c">Biogas / energy</div></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="section-head"><span class="eyebrow" data-i18n="network_market_eyebrow">Recyclable marketplace</span><h2 data-i18n="network_market_title">Supply meets demand, by category</h2></div>
+    <div class="market-grid">
+      <div class="market-card"><span class="ic">🧴</span><h3 data-i18n="network_m1">Plastic</h3><p data-i18n="network_m1d">→ Recyclers</p></div>
+      <div class="market-card"><span class="ic">📄</span><h3 data-i18n="network_m2">Paper</h3><p data-i18n="network_m2d">→ Paper-recycling businesses</p></div>
+      <div class="market-card"><span class="ic">🔩</span><h3 data-i18n="network_m3">Metal</h3><p data-i18n="network_m3d">→ Metal recovery</p></div>
+      <div class="market-card"><span class="ic">🔌</span><h3 data-i18n="network_m4">E-waste</h3><p data-i18n="network_m4d">→ Authorised e-waste processors</p></div>
     </div>
-  </div>
-
-  <div class="band band-dim">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">LIVE ROUTE MAP</span>
-        <h2>Collector Journey</h2>
-        <p>View the starting point, pickup stops and calculated road route.</p>
-      </div>
-
-      <div id="routeMap"
-           style="width:100%; height:430px; border-radius:12px; background:#e8e8e8;">
-      </div>
-
-      <div class="market-grid" style="margin-top:24px;">
-        <div class="market-card">
-          <span class="ic">🛣️</span>
-          <h3>Total Distance</h3>
-          <p id="routeDistance">-- km</p>
-        </div>
-
-        <div class="market-card">
-          <span class="ic">⏱️</span>
-          <h3>Estimated Travel Time</h3>
-          <p id="routeDuration">-- minutes</p>
-        </div>
-
-        <div class="market-card">
-          <span class="ic">📍</span>
-          <h3>Pickup Stops</h3>
-          <p id="routeStops">0 stops</p>
-        </div>
-      </div>
-
-      <div id="routeMessage" class="hint" style="margin-top:18px;">
-        Your route information will appear here after calculation.
-      </div>
-    </div>
-  </div>
+  </div></div>
 </section>
+
 <!-- REWARDS & COMMUNITY -->
 <section id="rewards">
   <div class="page-head"><div class="wrap">
@@ -679,8 +580,7 @@ textarea{resize:vertical; min-height:82px;}
 </section>
 
 <div class="toast" id="toast"></div>
-<div class="celebrate-overlay" id="celebrateOverlay"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="celebrate-overlay" id="celebrateOverlay"></div><script>
 // ---------------------------------------------------------------------------
 // Site-wide translations. Every piece of static UI text lives here, keyed by
 // a short id. Elements in index.html reference these ids via data-i18n /
@@ -864,7 +764,7 @@ const translations = {
     loop_request: 'Request', loop_classify: 'Classify', loop_route: 'Route',
     loop_value: 'Value', loop_reward: 'Reward', loop_redeem: 'Redeem',
 
-    assistant_pickup_reply: "Sure. I've created your pickup request — {category} waste, routed to {dest} and assigned to {collector}. EcoPoints are pending collector confirmation. Tracking ID {trackingId}.",
+    assistant_pickup_reply: "Sure. I've created your pickup request — {category} waste, routed to {dest} and assigned to {collector}. You've earned {points} EcoPoints. Tracking ID {trackingId}.",
     assistant_points_reply: 'You currently have {points} EcoPoints.',
     assistant_rewards_reply: 'With {points} points you can redeem items from the Rewards Store — open that tab to see everything available right now.',
     assistant_track_found: 'Your last pickup ({label}) is {status}. Tracking ID {id}.',
@@ -1037,7 +937,7 @@ const translations = {
     loop_request: 'கோரிக்கை', loop_classify: 'வகைப்படுத்து', loop_route: 'வழிசெலுத்து',
     loop_value: 'மதிப்பு', loop_reward: 'வெகுமதி', loop_redeem: 'மீட்டெடு',
 
-    assistant_pickup_reply: 'சரி. உங்கள் பிக்கப் கோரிக்கை உருவாக்கப்பட்டது — {category} கழிவு, {dest}-க்கு அனுப்பப்பட்டு {collector}-க்கு ஒதுக்கப்பட்டது. சேகரிப்பாளர் உறுதிப்படுத்தும் வரை EcoPoints நிலுவையில் இருக்கும். கண்காணிப்பு ஐடி {trackingId}.',
+    assistant_pickup_reply: 'சரி. உங்கள் பிக்கப் கோரிக்கை உருவாக்கப்பட்டது — {category} கழிவு, {dest}-க்கு அனுப்பப்பட்டு {collector}-க்கு ஒதுக்கப்பட்டது. நீங்கள் {points} EcoPoints சம்பாதித்தீர்கள். கண்காணிப்பு ஐடி {trackingId}.',
     assistant_points_reply: 'உங்களிடம் தற்போது {points} EcoPoints உள்ளது.',
     assistant_rewards_reply: '{points} புள்ளிகளுடன் நீங்கள் வெகுமதி கடையில் இருந்து பொருட்களை மீட்டெடுக்கலாம் — இப்போது கிடைப்பவற்றைப் பார்க்க அந்த தாவலைத் திறக்கவும்.',
     assistant_track_found: 'உங்கள் கடைசி பிக்கப் ({label}) {status} நிலையில் உள்ளது. கண்காணிப்பு ஐடி {id}.',
@@ -1210,7 +1110,7 @@ const translations = {
     loop_request: 'अनुरोध', loop_classify: 'वर्गीकरण', loop_route: 'रूट',
     loop_value: 'मूल्य', loop_reward: 'रिवॉर्ड', loop_redeem: 'रिडीम',
 
-    assistant_pickup_reply: 'ज़रूर। आपका पिकअप अनुरोध बना दिया गया — {category} कचरा, {dest} भेजा गया और {collector} को सौंपा गया। कलेक्टर की पुष्टि होने तक EcoPoints पेंडिंग हैं। ट्रैकिंग आईडी {trackingId}.',
+    assistant_pickup_reply: 'ज़रूर। आपका पिकअप अनुरोध बना दिया गया — {category} कचरा, {dest} भेजा गया और {collector} को सौंपा गया। आपने {points} EcoPoints कमाए। ट्रैकिंग आईडी {trackingId}.',
     assistant_points_reply: 'आपके पास अभी {points} EcoPoints हैं।',
     assistant_rewards_reply: '{points} अंकों से आप रिवॉर्ड स्टोर से चीज़ें रिडीम कर सकते हैं — अभी क्या उपलब्ध है देखने के लिए वह टैब खोलें।',
     assistant_track_found: 'आपका आखिरी पिकअप ({label}) {status} है। ट्रैकिंग आईडी {id}.',
@@ -1543,7 +1443,7 @@ function submitPickup() {
       // Points are NOT credited yet — they're held pending until the collector confirms.
       state.history.unshift({ type: 'Pickup', label: `${rule.label} · ${quantity}`, points: '', pendingPoints: points, id: trackingId, statusKey: 'pickup_status_scheduled', collector: rule.collector });
 
-      return `<div class="result-card" data-pickup-card="${trackingId}">
+      return `<div class="result-card" data-pickup-card="${trackingId}" style="${rules.length > 1 ? 'padding-bottom:20px; margin-bottom:18px; border-bottom:1px dashed var(--line);' : ''}">
         <div class="result-top"><div><span class="tag ${rule.tag}" style="margin-bottom:8px;">${rule.label}</span><div class="result-cat">${rule.label} ${t('pickup_confirmed')}</div></div><div class="points-badge" id="pickupPointsBadge-${trackingId}" style="background:var(--paper-dim); color:var(--ink); border:1px solid var(--line);">${t('pickup_points_pending')}</div></div>
         <div class="result-row"><span>${t('pickup_row_qty')}</span><span>${quantity}</span></div>
         <div class="result-row"><span>${t('pickup_row_loc')}</span><span>${location}</span></div>
@@ -1555,7 +1455,7 @@ function submitPickup() {
         <button class="btn btn-dark btn-sm" id="pickupConfirmBtn-${trackingId}" style="margin-top:14px;" onclick="confirmCollectorPickup('${trackingId}')">${tFormat('pickup_collector_confirm_btn', { collector: rule.collector })}</button>
         <p class="hint" style="margin-top:8px;">${t('pickup_collector_confirm_note')}</p>
       </div>`;
-   }).join('');
+    }).join('');
 
     lastPickupBatchIds = batchIds;
     const headerHtml = rules.length > 1
@@ -1631,10 +1531,11 @@ function replyFor(text) {
     const rule = classify(text);
     const points = Math.round(rule.rate * 3);
     const trackingId = makeId('WL');
-    state.pickups += 1;
-    state.history.unshift({ type: 'Pickup', label: `${rule.label} · via voice assistant`, points: '', pendingPoints: points, id: trackingId, statusKey: 'pickup_status_scheduled', collector: rule.collector });
+    state.points += points; state.pickups += 1;
+    state.history.unshift({ type: 'Pickup', label: `${rule.label} · via voice assistant`, points: `+${points}`, id: trackingId, statusKey: 'pickup_status_scheduled', collector: rule.collector });
     syncPoints();
-    return tFormat('assistant_pickup_reply', { category: rule.label.toLowerCase(), dest: rule.dest, collector: rule.collector, trackingId });
+    celebrate(points);
+    return tFormat('assistant_pickup_reply', { category: rule.label.toLowerCase(), dest: rule.dest, collector: rule.collector, points, trackingId });
   }
   if (/point|balance|ecopoint/.test(low)) return tFormat('assistant_points_reply', { points: state.points });
   if (/reward/.test(low)) return tFormat('assistant_rewards_reply', { points: state.points });
@@ -1758,167 +1659,7 @@ function applyLanguage(lang) {
   renderDash();
 }
 document.getElementById('langSelect').addEventListener('change', e => applyLanguage(e.target.value));
-// SMART COLLECTOR ROUTE OPTIMIZATION
 
-let routeMap = null;
-let routeLayers = null;
-
-// Initialize the map
-function initRouteMap() {
-  if (routeMap) {
-    setTimeout(() => routeMap.invalidateSize(), 150);
-    return;
-  }
-
-  routeMap = L.map('routeMap').setView([13.0827, 80.2707], 11);
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(routeMap);
-
-  routeLayers = L.layerGroup().addTo(routeMap);
-
-  setTimeout(() => routeMap.invalidateSize(), 150);
-}
-
-// Convert a place name into latitude and longitude
-async function findLocation(place) {
-  const url =
-    'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=in&q=' +
-    encodeURIComponent(place);
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error('Location search failed. Please try again.');
-  }
-
-  const results = await response.json();
-
-  if (!results.length) {
-    throw new Error('Location not found: ' + place);
-  }
-
-  return {
-    name: place,
-    lat: Number(results[0].lat),
-    lon: Number(results[0].lon)
-  };
-}
-
-// Calculate the optimized collector route
-async function calculateCollectorRoute() {
-  const start = document.getElementById('collectorStart').value.trim();
-
-  const pickups = [
-    document.getElementById('pickupLocation1').value.trim(),
-    document.getElementById('pickupLocation2').value.trim(),
-    document.getElementById('pickupLocation3').value.trim()
-  ];
-
-  const message = document.getElementById('routeMessage');
-
-  if (!start || pickups.some(place => !place)) {
-    message.textContent = 'Please enter the starting point and all three pickup locations.';
-    return;
-  }
-
-  const button = document.querySelector('#network .btn-primary');
-  button.disabled = true;
-  button.textContent = 'Calculating route...';
-  message.textContent = 'Finding locations and calculating the best route...';
-
-  try {
-    // Search locations one at a time
-    const places = [start, ...pickups];
-    const locations = [];
-
-    for (let i = 0; i < places.length; i++) {
-      if (i > 0) {
-        await new Promise(resolve => setTimeout(resolve, 1100));
-      }
-
-      locations.push(await findLocation(places[i]));
-    }
-
-    initRouteMap();
-    routeLayers.clearLayers();
-
-    // Prepare coordinates for OSRM
-    const coordinates = locations
-      .map(place => `${place.lon},${place.lat}`)
-      .join(';');
-
-    // OSRM Trip service: keep the start and final entered stop fixed
-    const routeUrl =
-      `https://router.project-osrm.org/trip/v1/driving/${coordinates}` +
-      '?roundtrip=false&source=first&destination=last&overview=full&geometries=geojson';
-
-    const response = await fetch(routeUrl);
-    const data = await response.json();
-
-    if (!response.ok || data.code !== 'Ok' || !data.trips?.length) {
-      throw new Error('Unable to calculate the route. Please try different locations.');
-    }
-
-    const trip = data.trips[0];
-
-    // Draw the road route
-    const routeLine = L.geoJSON(trip.geometry, {
-      style: {
-        color: '#16a085',
-        weight: 5,
-        opacity: 0.85
-      }
-    }).addTo(routeLayers);
-
-    // Arrange stops in the calculated visit order
-    const orderedStops = data.waypoints
-      .map((waypoint, index) => ({
-        ...waypoint,
-        originalIndex: index
-      }))
-      .sort((a, b) => a.waypoint_index - b.waypoint_index);
-
-    orderedStops.forEach((stop, index) => {
-      const [lon, lat] = stop.location;
-      const placeName = locations[stop.originalIndex].name;
-
-      L.marker([lat, lon])
-        .bindPopup(`<b>Stop ${index + 1}</b><br>${placeName}`)
-        .addTo(routeLayers);
-    });
-
-    // Zoom to show the complete route
-    routeMap.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
-    routeMap.invalidateSize();
-
-    // Display route information
-    document.getElementById('routeDistance').textContent =
-      (trip.distance / 1000).toFixed(2) + ' km';
-
-    document.getElementById('routeDuration').textContent =
-      (trip.duration / 60).toFixed(0) + ' minutes';
-
-    document.getElementById('routeStops').textContent =
-      pickups.length + ' stops';
-
-    const visitOrder = orderedStops
-      .slice(1)
-      .map((stop, index) =>
-        `${index + 1}. ${locations[stop.originalIndex].name}`
-      )
-      .join(' → ');
-
-    message.textContent = 'Optimized pickup order: ' + visitOrder;
-
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = '🗺️ Calculate Smart Route';
-  }
-}
 // ---------------------------------------------------------------------------
 // Initial load
 // ---------------------------------------------------------------------------
